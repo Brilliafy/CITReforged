@@ -15,6 +15,8 @@ import java.util.regex.Pattern;
 public class CITRule {
     public static final CITRule NO_MATCH = new CITRule();
 
+    private boolean isArmor;
+    private final Map<String, ResourceLocation> armorTextures = new HashMap<>();
     private final List<Item> targetItems = new ArrayList<>();
     private final Map<List<String>, Pattern> nbtConditions = new HashMap<>();
     private final List<Range> damageConditions = new ArrayList<>();
@@ -45,8 +47,11 @@ public class CITRule {
 
         String type = properties.getProperty("type");
         if (type == null) type = "item";
-        if (!type.equals("item")) {
-            CITReforged.LOGGER.warn("CIT Reforged cannot currently load property types other than item, skipping type " + type);
+        type = type.trim().toLowerCase(Locale.ROOT);
+        if (type.equals("armor")) {
+            this.isArmor = true;
+        } else if (!type.equals("item")) {
+            CITReforged.LOGGER.warn("CIT Reforged cannot currently load property types other than item or armor, skipping type " + type);
             return;
         }
 
@@ -77,15 +82,35 @@ public class CITRule {
 
         String model = properties.getProperty("model");
 
-        if (texture != null) {
-            this.texture = CITPathResolver.resolve(path, texture, ".png");
-        } else if (model == null && defaultPngExists) {
-            String fileName = path.substring(path.lastIndexOf('/') + 1);
-            this.texture = CITPathResolver.resolve(path, fileName, ".properties");
-        }
+        if (this.isArmor) {
+            for (String key : properties.stringPropertyNames()) {
+                if (key.startsWith("texture.")) {
+                    String layerKey = key.substring(8).trim().toLowerCase(Locale.ROOT);
+                    ResourceLocation loc = CITPathResolver.resolve(path, properties.getProperty(key), ".png");
+                    if (loc != null && !layerKey.isEmpty()) {
+                        this.armorTextures.put(layerKey, loc);
+                        CITRegistry.registerTexture(loc);
+                    }
+                }
+            }
+            if (texture != null) {
+                ResourceLocation fallbackLoc = CITPathResolver.resolve(path, texture, ".png");
+                if (fallbackLoc != null) {
+                    this.armorTextures.put("*", fallbackLoc);
+                    CITRegistry.registerTexture(fallbackLoc);
+                }
+            }
+        } else {
+            if (texture != null) {
+                this.texture = CITPathResolver.resolve(path, texture, ".png");
+            } else if (model == null && defaultPngExists) {
+                String fileName = path.substring(path.lastIndexOf('/') + 1);
+                this.texture = CITPathResolver.resolve(path, fileName, ".properties");
+            }
 
-        if (model != null) {
-            this.model = CITPathResolver.resolve(path, model, ".json", ".jpm");
+            if (model != null) {
+                this.model = CITPathResolver.resolve(path, model, ".json", ".jpm");
+            }
         }
 
         String pull0 = properties.getProperty("texture.bow_pulling_0");
@@ -436,6 +461,15 @@ public class CITRule {
         return tag.toString();
     }
 
+    public boolean isArmor() { return isArmor; }
+    public Map<String, ResourceLocation> getArmorTextures() { return armorTextures; }
+    public ResourceLocation getArmorTexture(String layerKey) {
+        if (layerKey != null) {
+            ResourceLocation exact = armorTextures.get(layerKey.toLowerCase(Locale.ROOT));
+            if (exact != null) return exact;
+        }
+        return armorTextures.get("*");
+    }
     public List<Item> getTargetItems() { return targetItems; }
     public ResourceLocation getTexture() { return texture; }
     public ResourceLocation getModel() { return model; }

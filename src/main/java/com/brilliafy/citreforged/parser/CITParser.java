@@ -103,6 +103,9 @@ public class CITParser {
         if (rule.getTargetItems().isEmpty()) {
             return null;
         }
+        if (rule.isArmor()) {
+            return rule.getArmorTextures().isEmpty() ? null : rule;
+        }
         if (rule.getTexture() == null && rule.getModel() == null &&
                 rule.getBowPulling0() == null && rule.getFishingRodCast() == null) {
             return null;

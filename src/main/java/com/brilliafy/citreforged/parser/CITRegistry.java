@@ -7,6 +7,7 @@ import java.util.*;
 
 public class CITRegistry {
     private static final Map<Item, List<CITRule>> RULES = new HashMap<>();
+    private static final Map<Item, List<CITRule>> ARMOR_RULES = new HashMap<>();
     private static final Set<ResourceLocation> REGISTERED_TEXTURES = new HashSet<>();
     private static final Set<CITRule> ALL_RULES = new LinkedHashSet<>();
     private static final Comparator<CITRule> RULE_COMPARATOR = Comparator.comparingInt(CITRule::getWeight).reversed().thenComparing(CITRule::getPath);
@@ -15,8 +16,9 @@ public class CITRegistry {
 
     public static void register(CITRule rule) {
         ALL_RULES.add(rule);
+        Map<Item, List<CITRule>> targetMap = rule.isArmor() ? ARMOR_RULES : RULES;
         for (Item item : rule.getTargetItems()) {
-            RULES.computeIfAbsent(item, k -> new ArrayList<>()).add(rule);
+            targetMap.computeIfAbsent(item, k -> new ArrayList<>()).add(rule);
         }
     }
 
@@ -72,10 +74,18 @@ public class CITRegistry {
         for (List<CITRule> ruleList : RULES.values()) {
             ruleList.sort(RULE_COMPARATOR);
         }
+        for (List<CITRule> ruleList : ARMOR_RULES.values()) {
+            ruleList.sort(RULE_COMPARATOR);
+        }
     }
 
     public static List<CITRule> getRules(Item item) {
         List<CITRule> list = RULES.get(item);
+        return list != null ? list : Collections.emptyList();
+    }
+
+    public static List<CITRule> getArmorRules(Item item) {
+        List<CITRule> list = ARMOR_RULES.get(item);
         return list != null ? list : Collections.emptyList();
     }
 
@@ -89,6 +99,7 @@ public class CITRegistry {
 
     public static void clear() {
         RULES.clear();
+        ARMOR_RULES.clear();
         REGISTERED_TEXTURES.clear();
         ALL_RULES.clear();
     }

@@ -30,6 +30,9 @@ public class CITModelBakeListener {
     public static void onTextureStitch(TextureStitchEvent.Pre event) {
         CITParser.load(ClientProxy.defaultPacks);
         for (CITRule rule : CITRegistry.getAllRules()) {
+            if (rule.isArmor()) {
+                continue;
+            }
             if (rule.getModel() != null) {
                 try {
                     Collection<ResourceLocation> textures = ModelLoaderRegistry.getModel(rule.getModel()).getTextures();
