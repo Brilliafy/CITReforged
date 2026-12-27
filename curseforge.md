@@ -55,7 +55,7 @@ This mod is an optimized continuation of [CIT-Recrafted](https://github.com/Ecli
 ### Quick Setup
 
 * **Requirements:** Minecraft 1.12.2 with Forge (recommended `14.23.5.2847`+) or CleanroomMC (`0.6.x`+).
-* **Install:** Drop `cit_reforged-1.0.0.jar` into your `.minecraft/mods` folder.
+* **Install:** Drop `cit_reforged-1.0.1.jar` into your `.minecraft/mods` folder.
 * **Usage:** Put any CIT-compatible resource pack in `.minecraft/resourcepacks` and turn it on in the in-game menu.
 * **Side:** Client-side only. You can join vanilla, Forge, or Paper servers without having the mod installed server-side.
 

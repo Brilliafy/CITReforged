@@ -232,7 +232,7 @@ Refer to the official [OptiFine CIT Documentation](https://optifine.readthedocs.
 1. Ensure **Minecraft 1.12.2** is installed with either:
    - **Minecraft Forge** (`14.23.5.2847` or newer)
    - **CleanroomMC** (`0.6.x` or newer)
-2. Download `cit_reforged-1.0.0.jar` from [Releases](https://github.com/Brilliafy/CITReforged/releases).
+2. Download `cit_reforged-1.0.1.jar` from [Releases](https://github.com/Brilliafy/CITReforged/releases).
 3. Place the `.jar` into your `.minecraft/mods` directory.
 4. Drop your CIT resource packs into `.minecraft/resourcepacks` and enable them in-game.
 
@@ -254,7 +254,7 @@ cd CITReforged
 ./gradlew build
 ```
 
-The compiled mod jar will be located at `build/libs/cit_reforged-1.0.0.jar`.
+The compiled mod jar will be located at `build/libs/cit_reforged-1.0.1.jar`.
 
 ---
 

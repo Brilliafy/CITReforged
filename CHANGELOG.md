@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.1] - 2026-12-27
+
+Version bump release to avoid conflicts with the prior `1.0.0` release.
+
+### Changed
+
+- Bumped mod version from `1.0.0` to `1.0.1` (`cit_reforged-1.0.1.jar`).
+- Updated `README.md` and `curseforge.md` jar references to `cit_reforged-1.0.1.jar`.
+
 ## [1.0.0] - 2026-10-14
 
 First release of CIT Reforged, an optimized continuation of CIT Recrafted.
